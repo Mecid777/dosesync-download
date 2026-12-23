@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DoseSync iPhone-da</title>
+<meta name="description" content="Yaşlılar üçün dərman xatırladıcısı. iPhone-da brauzerdə sınayın.">
+<meta name="theme-color" content="#0A1210">
+<link rel="icon" href="demo/favicon.png">
+<style>
+@font-face { font-family: Onest; src: url(demo/assets/assets/fonts/Onest.ttf); font-weight: 100 900; font-display: swap; }
+:root { --ink: #0A1210; --muted: #46524D; --paper: #F3F6F5; --quiet: #E4EAE7; --on-ink: #fff; --on-ink-muted: #C2C9C6; }
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { font: 400 1.1875rem/1.55 Onest, system-ui, sans-serif; color: var(--ink); background: var(--paper); padding: 12px; }
+a { color: inherit; }
+a:focus-visible { outline: 4px solid #02AB4B; outline-offset: 4px; }
+h1, h2 { line-height: 1.12; letter-spacing: -.025em; text-wrap: balance; }
+h1 { font-size: clamp(2.3rem, 5vw, 4rem); font-weight: 700; }
+h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); font-weight: 700; }
+
+/* Loqodakı kapsul: üst yarısı tünd, alt yarısı açıq; telefon tikişin üstündə durur. */
+.capsule { max-width: 1180px; margin: auto; border-radius: 56px; background: var(--quiet); display: grid; grid-template-columns: 1fr 390px; column-gap: 56px; padding: 0 72px 56px 0; }
+.top { grid-area: 1 / 1 / 2 / 3; margin-right: -72px; background: var(--ink); border-radius: 56px 56px 0 0; }
+.intro { grid-area: 1 / 1; color: var(--on-ink); padding: 56px 0 64px 72px; z-index: 1; align-self: center; }
+.brand { display: flex; align-items: center; gap: 12px; font-size: 1.4rem; font-weight: 700; margin-bottom: 40px; }
+.brand svg { width: 48px; }
+.intro p { color: var(--on-ink-muted); max-width: 32em; margin: 20px 0 32px; }
+.btn { display: inline-flex; align-items: center; min-height: 64px; padding: 12px 30px; border-radius: 32px; background: var(--on-ink); color: var(--ink); font-weight: 650; text-decoration: none; }
+.note { grid-area: 2 / 1; padding: 40px 0 0 72px; }
+.note strong { display: block; font-size: 1.4rem; line-height: 1.3; margin-bottom: 8px; }
+.note p { color: var(--muted); max-width: 32em; }
+.phone { grid-area: 1 / 2 / 3 / 3; z-index: 1; margin-top: 56px; height: 760px; border: 10px solid #2A3631; border-radius: 48px; overflow: hidden; background: #fff; }
+.phone iframe { display: block; width: 100%; height: 100%; border: 0; }
+
+.guide { max-width: 1036px; margin: 88px auto; padding: 0 12px; }
+.guide > * { max-width: 34em; }
+.guide p { color: var(--muted); margin-top: 12px; }
+ol { padding-left: 1.4em; margin-top: 24px; }
+li { padding-left: .4em; margin-bottom: 16px; }
+li::marker { font-weight: 700; }
+
+@media (max-width: 960px) {
+  .capsule { display: block; padding: 0 0 36px; border-radius: 40px; }
+  .top { display: none; }
+  .intro { background: var(--ink); border-radius: 40px 40px 0 0; padding: 32px 24px 150px; }
+  .brand { margin-bottom: 28px; }
+  .btn { width: 100%; justify-content: center; }
+  .phone { margin: -110px auto 0; width: min(390px, calc(100% - 24px)); height: 660px; border-width: 8px; }
+  .note { padding: 32px 24px 0; }
+  .guide { margin: 56px auto; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<main>
+  <section class="capsule">
+    <div class="top"></div>
+    <div class="intro">
+      <div class="brand">
+        <svg viewBox="867 115 314 275" aria-hidden="true"><defs><linearGradient id="fold" gradientUnits="userSpaceOnUse" x1="880" y1="350" x2="945" y2="325"><stop offset="0" stop-color="#006B35"/><stop offset="1" stop-color="#02AB4B"/></linearGradient></defs><path fill="#FFF" d="M867 115H972C1007 115 1038 128 1061 153C1049 158 1039 165 1031 174C1015 160 996 153 972 153H904V330H867Z"/><path fill="url(#fold)" d="M867 330H935C967 330 984 314 996 284L1017 230C1034 187 1062 168 1106 168H1180L1143 205H1109C1080 205 1064 217 1053 245L1032 298C1013 346 985 367 935 367C899 367 875 355 867 330Z"/><path fill="#02AB4B" d="M1079 248C1089 256 1100 259 1115 259C1154 259 1181 287 1181 324C1181 362 1154 390 1115 390H965C990 384 1010 372 1027 353H1115C1133 353 1144 341 1144 324C1144 308 1133 296 1115 296C1096 296 1079 292 1064 283Z"/></svg>
+        DoseSync
+      </div>
+      <h1>DoseSync-i iPhone-da sınayın</h1>
+      <p>Yaşlılar üçün iri yazılı, iri düyməli dərman xatırladıcısı. Heç nə yükləmədən, elə bu səhifədə işləyir.</p>
+      <a class="btn" href="#xatirlatma">iPhone-da xatırlatma qur</a>
+    </div>
+    <div class="phone"><iframe id="demo" title="DoseSync tətbiqinin nümayişi"></iframe></div>
+    <div class="note">
+      <strong>“İçdim” düyməsinə basıb yoxlayın</strong>
+      <p>Bu, nümayişdir: dərman vaxtında zəng çalmır və səhifə hər açılanda nümunə dərmanlar yenilənir. Dərman vaxtını bu səhifəyə etibar etməyin, xatırlatmanı aşağıdakı addımlarla qurun.</p>
+    </div>
+  </section>
+
+  <section class="guide" id="xatirlatma">
+    <h2>iPhone-da xatırlatma qurun</h2>
+    <p>DoseSync iPhone-a hələ quraşdırılmır. iPhone-un öz “Health” tətbiqi dərman vaxtını pulsuz xatırladır.</p>
+    <ol>
+      <li><b>Health</b> tətbiqini açın və <b>Browse</b> düyməsinə basın.</li>
+      <li><b>Medications</b>, sonra <b>Add a Medication</b> seçin.</li>
+      <li>Dərmanın adını yazın, növünü və dozasını seçin.</li>
+      <li>Qəbul vaxtlarını təyin edib yadda saxlayın.</li>
+      <li><b>Medications</b> səhifəsinin aşağısında <b>Options</b> açın və <b>Dose Reminders</b> yandırın.</li>
+    </ol>
+    <p><a href="https://support.apple.com/en-us/105064">Apple-ın tam təlimatı (ingiliscə)</a></p>
+  </section>
+</main>
+<script>
+// Demo boş ekranla açılmasın: tətbiqin öz yaddaş formatında nümunə məlumat yazılır.
+const now = new Date(), two = n => String(n).padStart(2, '0');
+const day = back => new Date(now.getFullYear(), now.getMonth(), now.getDate() - back);
+const stamp = d => `${d.getFullYear()}${two(d.getMonth() + 1)}${two(d.getDate())}`;
+const id = n => String((+day(3) + n) * 1000);
+const dueNow = `${two(now.getHours())}:${two(now.getMinutes())}`; // "İçdim" düyməsi dərhal görünsün
+const medicines = [
+  { id: id(0), name: 'Vitamin D', dose: '1 həb', times: [dueNow] },
+  { id: id(1), name: 'Kalsium', dose: '1 həb', times: ['08:00', '22:00'] },
+];
+const taken = medicines.flatMap(m => m.times.flatMap(t =>
+  [0, 1, 2, 3].filter(b => b || t < dueNow).map(b => `${m.id}|${t}|${stamp(day(b))}`)));
+try {
+  Object.entries({ lang: 'az', role: 'senior', theme: 'light', fontScale: 1, snoozed: '{}', medicines: JSON.stringify(medicines), taken })
+    .forEach(([k, v]) => localStorage.setItem('flutter.' + k, JSON.stringify(v)));
+} catch { /* yaddaş bağlıdırsa demo rol seçimi ilə açılır */ }
+document.getElementById('demo').src = 'demo/';
+</script>
+</body>
+</html>
